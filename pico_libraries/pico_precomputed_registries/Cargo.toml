@@ -12,7 +12,6 @@ phf = { workspace = true }
 [build-dependencies]
 protocol_version = { path = "../../crates/protocol_version" }
 pico_registries = { path = "../pico_registries" }
-phf = { workspace = true }
 phf_codegen = { workspace = true }
 anyhow = { workspace = true }
 

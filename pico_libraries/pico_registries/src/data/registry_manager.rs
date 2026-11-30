@@ -86,14 +86,13 @@ impl RegistryManagerBuilder {
                 let report_protocol_ids = report
                     .as_ref()
                     .and_then(|report| report.registries.get(&registry_key.id()))
-                    .map(|registry| {
+                    .map_or_default(|registry| {
                         registry
                             .entries
                             .iter()
                             .map(|(identifier, entry)| (identifier.clone(), entry.protocol_id))
                             .collect()
-                    })
-                    .unwrap_or_default();
+                    });
 
                 Registry::load_from_resource_path(registry_key, &data_path, report_protocol_ids)
                     .map_or_else(
