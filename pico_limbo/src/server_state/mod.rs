@@ -316,7 +316,7 @@ impl ServerState {
             .emit_player_event(event, player_name, player_uuid)
     }
 
-    pub fn take_plugin_kick(&self, player_name: &str) -> Option<String> {
+    pub fn take_plugin_kick(player_name: &str) -> Option<String> {
         crate::plugins::PluginManager::take_kick_request(player_name)
     }
 
