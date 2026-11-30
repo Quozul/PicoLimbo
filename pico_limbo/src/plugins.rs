@@ -101,7 +101,7 @@ fn resolve_internal_id(block_state: &str) -> Option<u16> {
     lookup
         .parse_state_string(block_state)
         .ok()
-        .map(|state| state.internal_id())
+        .map(blocks_report::StateData::internal_id)
 }
 
 #[derive(Clone)]
@@ -400,7 +400,7 @@ impl PluginRuntime {
                                         payload
                                     },),
                                 )
-                                .map(|_| false)
+                                .map(|()| false)
                                 .map_err(|error| error.to_string())
                         }
                     }
