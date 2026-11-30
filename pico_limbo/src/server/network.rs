@@ -340,7 +340,7 @@ async fn process_packet(
         let mut client_state = client_data.client().await;
         let username = client_state.get_username();
         if !username.is_empty() {
-            if let Some(reason) = server_state.read().await.take_plugin_kick(&username) {
+            if let Some(reason) = ServerState::take_plugin_kick(&username) {
                 client_state.kick(&reason);
             }
         }
