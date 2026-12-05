@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Support for Minecraft 26.4-rc-1
+
 ### Updated
 
 - Upgraded to Rust 1.100.1
