@@ -19,6 +19,8 @@ pub fn get_tagged_registries(registry_manager: &RegistryManager) -> Vec<TaggedRe
         RegistryKeys::Block,
         RegistryKeys::DamageType,
         RegistryKeys::Dialog,
+        RegistryKeys::EntityType,
+        RegistryKeys::Item,
         RegistryKeys::Timeline,
     ];
 

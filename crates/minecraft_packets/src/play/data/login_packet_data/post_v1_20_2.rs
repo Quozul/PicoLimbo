@@ -9,6 +9,7 @@ pub struct CommonPlayerSpawnInfo {
     #[protocol_version(max = V1_20_3)]
     pub dimension_type: Identifier,
     pub dimension_name: Identifier,
+    #[protocol_version(max = V26_3)]
     pub hashed_seed: i64,
     #[protocol_version(max = V26_2)]
     pub game_mode: u8,
@@ -18,6 +19,7 @@ pub struct CommonPlayerSpawnInfo {
     pub v26_3_game_mode: VarInt,
     #[protocol_version(min = V26_3)]
     pub v26_3_previous_game_mode: Optional<VarInt>,
+    #[protocol_version(max = V26_3)]
     pub is_debug: bool,
     pub is_flat: bool,
     #[protocol_version(max = V26_2)]

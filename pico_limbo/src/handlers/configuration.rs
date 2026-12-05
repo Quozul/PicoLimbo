@@ -393,8 +393,11 @@ fn send_commands_packet(
             1,
         ));
     }
-    let packet = CommandsPacket::new(commands);
-    batch.queue(|| PacketRegistry::Commands(packet));
+    // FIXME: Make this packet work for 26.4 instead of skipping it
+    if protocol_version.is_before_inclusive(ProtocolVersion::V26_3) {
+        let packet = CommandsPacket::new(commands);
+        batch.queue(|| PacketRegistry::Commands(packet));
+    }
 }
 
 pub fn send_message(batch: &mut Batch, component: &Component, protocol_version: ProtocolVersion) {

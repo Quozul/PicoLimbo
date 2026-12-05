@@ -35,10 +35,16 @@ pub enum RegistryKeys {
     DecoratedPotPattern,
     #[registry(id = "minecraft:dimension_type", min_version = V1_16, is_mandatory = true)]
     DimensionType,
+    #[registry(id = "minecraft:dispense_behavior", min_version = V26_4, is_mandatory = true)]
+    DispenseBehavior,
+    #[registry(id = "minecraft:entity_type", min_version = V26_4, is_mandatory = true)]
+    EntityType,
     #[registry(id = "minecraft:frog_variant", min_version = V1_21_5, is_mandatory = true)]
     FrogVariant,
     #[registry(id = "minecraft:instrument", min_version = V26_1, is_mandatory = true)]
     Instrument,
+    #[registry(id = "minecraft:item", min_version = V26_4, is_mandatory = true)]
+    Item,
     #[registry(id = "minecraft:jukebox_song", min_version = V26_1, is_mandatory = true)]
     JukeboxSong,
     #[registry(id = "minecraft:painting_variant", min_version = V1_21, is_mandatory = true)]
@@ -68,7 +74,7 @@ pub enum RegistryKeys {
 impl RegistryKeys {
     #[must_use]
     pub const fn is_tag_only(&self) -> bool {
-        matches!(self, Self::Block)
+        matches!(self, Self::Block | Self::EntityType | Self::Item)
     }
 }
 
