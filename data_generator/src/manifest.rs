@@ -9,6 +9,8 @@ const VERSION_MANIFEST_URL: &str = "https://launchermeta.mojang.com/mc/game/vers
 #[derive(Deserialize)]
 pub struct Version {
     id: String,
+    #[serde(rename = "type")]
+    kind: String,
     url: String,
 }
 
@@ -39,6 +41,24 @@ impl Version {
         server_jar_file.write_all(&server_jar_response.bytes().await?)?;
         Ok(())
     }
+
+    pub async fn protocol_version(&self) -> anyhow::Result<u32> {
+        debug!("Downloading version {} metadata", self.id);
+        let response = reqwest::get(&self.url).await?;
+        let version_metadata = response.json::<VersionMetadata>().await?;
+        let server_jar_url = version_metadata.downloads.server.url;
+        debug!("Downloading server jar {}", server_jar_url);
+        let server_jar = reqwest::get(server_jar_url).await?.bytes().await?;
+        let mut archive = zip::ZipArchive::new(std::io::Cursor::new(server_jar))?;
+        let version_json = archive.by_name("version.json")?;
+        let version_info: VersionInfo = serde_json::from_reader(version_json)?;
+        Ok(version_info.protocol_version)
+    }
+}
+
+#[derive(Deserialize)]
+struct VersionInfo {
+    protocol_version: u32,
 }
 
 #[derive(Deserialize)]
@@ -47,6 +67,18 @@ pub struct VersionManifest {
 }
 
 impl VersionManifest {
+    pub fn list_versions(&self, snapshot: bool) -> impl Iterator<Item = &str> {
+        let kind = if snapshot { "snapshot" } else { "release" };
+        self.versions
+            .iter()
+            .filter(move |v| v.kind == kind)
+            .map(|v| v.id.as_str())
+    }
+
+    pub fn find_version_by_id(&self, id: &str) -> Option<&Version> {
+        self.versions.iter().find(|v| v.id == id)
+    }
+
     pub fn find_version(&self, protocol_version: &ProtocolVersion) -> Option<&Version> {
         debug!("Looking for version {}", protocol_version.humanize());
         self.versions

@@ -29,4 +29,20 @@ pub enum Commands {
     /// a compatible format for the conversion.
     /// It'll create a single NBT file containing all the registries for this particular version.
     Convert { version: String },
+
+    /// Lists the version names published in Mojang's version manifest, one per line.
+    /// Prints stable releases by default. Use --snapshot to print snapshots instead.
+    /// To look up an exact version name, pipe the output to grep.
+    ListVersions {
+        /// Print snapshots instead of stable releases
+        #[arg(long)]
+        snapshot: bool,
+    },
+
+    /// Prints the protocol version number of an exact Mojang version id, e.g. "26.4-pre-2".
+    /// Ids come from list-versions. Downloads the server jar to read its version.json.
+    LookupVersion {
+        /// The exact version id, as printed by list-versions
+        id: String,
+    },
 }
