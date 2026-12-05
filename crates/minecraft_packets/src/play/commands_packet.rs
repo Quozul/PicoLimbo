@@ -259,6 +259,20 @@ impl ParserProperties {
         }
     }
 
+    /// Since 26.4 IDs of the argument types in the `minecraft:command_argument_type` registry
+    /// Hopefully they don't change often
+    fn registry_id(&self) -> VarInt {
+        match self {
+            Self::Float { .. } => VarInt::new(15),
+            Self::Integer { .. } => VarInt::new(24),
+            Self::String { behavior } => match behavior {
+                StringBehavior::SingleWord => VarInt::new(62),
+                StringBehavior::QuotablePhrase => VarInt::new(42),
+                StringBehavior::GreedyPhrase => VarInt::new(20),
+            },
+        }
+    }
+
     fn identifier(&self) -> Identifier {
         match self {
             ParserProperties::Float { .. } => Identifier::new_unchecked("brigadier", "float"),
@@ -294,7 +308,11 @@ impl EncodePacket for ParserProperties {
         writer: &mut BinaryWriter,
         protocol_version: ProtocolVersion,
     ) -> Result<(), BinaryWriterError> {
-        if protocol_version.is_after_inclusive(ProtocolVersion::V1_19) {
+        let registry_based = protocol_version.is_after_inclusive(ProtocolVersion::V26_4);
+
+        if registry_based {
+            self.registry_id().encode(writer, protocol_version)?;
+        } else if protocol_version.is_after_inclusive(ProtocolVersion::V1_19) {
             self.id().encode(writer, protocol_version)?
         } else {
             self.identifier().encode(writer, protocol_version)?
@@ -312,7 +330,9 @@ impl EncodePacket for ParserProperties {
                 max.encode(writer, protocol_version)?;
             }
             ParserProperties::String { behavior } => {
-                (*behavior as i8).encode(writer, protocol_version)?;
+                if !registry_based {
+                    (*behavior as i8).encode(writer, protocol_version)?;
+                }
             }
         }
         Ok(())

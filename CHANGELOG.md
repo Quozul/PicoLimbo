@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.16.0-alpha.1+mc26.4-rc-1] - 2026-12-05
 
 ### Added
 
@@ -90,7 +90,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- New `keep_alive_interval_seconds` setting (defaults to 15, matching vanilla) to control how often the server sends `keep_alive` packets (PR #79)
+- New `keep_alive_interval_seconds` setting (defaults to 15, matching vanilla) to control how often the server sends
+  `keep_alive` packets (PR #79)
 - Nix flake (PR #74)
 - Flying speed can be configured (PR #84)
 - Add a new CLI parameter to override port from the configuration file (PR #85)
@@ -101,7 +102,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Updated to Rust 1.96.0 and updated dependencies
 - Moved the `allow_unsupported_versions` setting to `connection` section
-- Switched entity ID to 1 instead of 0 for players which should fix broken firework elytra boosting after changing server (PR #82)
+- Switched entity ID to 1 instead of 0 for players which should fix broken firework elytra boosting after changing
+  server (PR #82)
 
 ### Fixed
 
@@ -232,7 +234,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added support for 1.21.9
-- Player teleportation system when falling below world boundaries with configurable minimum Y position and teleport message
+- Player teleportation system when falling below world boundaries with configurable minimum Y position and teleport
+  message
 - Time configuration for all versions with lock time for 1.21.5+ clients
 - Tab list header/footer (1.8+)
 - Player shows up in the tab list
@@ -266,7 +269,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Major schematic performance optimizations reducing memory, CPU, and network usage for significantly faster schematic loading
+- Major schematic performance optimizations reducing memory, CPU, and network usage for significantly faster schematic
+  loading
 - World height for overworld dimension now fixed at 256 blocks across all versions
 
 ### Removed
@@ -319,7 +323,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- If the game mode is set to `spectator` in the configuration file, players in 1.7.x will spawn in creative instead of survival
+- If the game mode is set to `spectator` in the configuration file, players in 1.7.x will spawn in creative instead of
+  survival
 
 ### Fixed
 
@@ -334,7 +339,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Updated versioning scheme to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
-  - We'll start with 1.3.1 as we had 3 versions with minor changes before and this one fixes a compatibility issue with ViaVersion
+    - We'll start with 1.3.1 as we had 3 versions with minor changes before and this one fixes a compatibility issue
+      with ViaVersion
 
 ### Fixed
 
@@ -354,15 +360,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Invalid login start packet between 1.19 and 1.20.1
-- Do not always serialize as dynamic list if possible for >=1.21.5, which could cause incompatibilities with some proxy plugins (e.g. PacketEvents)
+- Do not always serialize as dynamic list if possible for >=1.21.5, which could cause incompatibilities with some proxy
+  plugins (e.g. PacketEvents)
 - UUID is misencoded for <1.7.6 preventing connection to PicoLimbo through Velocity when using 1.7.6 or older clients
 - Invalid string decoding could cause a crash of the server if a player tries to connect with a Unicode username
 - Accept -1 protocol version number during handshake to improve support with ViaVersion
 
 ### Removed
 
-- Removed the build script from pico_limbo binary for faster build times, this removes the detailed version number available when using the help command
-
+- Removed the build script from pico_limbo binary for faster build times, this removes the detailed version number
+  available when using the help command
 
 ## [v1.21.7] - 2025-06-30
 
@@ -400,7 +407,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Improved documentation in the README and CLI help
 - Online player count is now included in the server's status response
 - The Pterodactyl egg file includes additional environment variables to easily configure
-- Docker images and standalone binaries are now available for **Linux/arm64**, in addition to Linux/amd64, Windows, and macOS (M-series Macs)
+- Docker images and standalone binaries are now available for **Linux/arm64**, in addition to Linux/amd64, Windows, and
+  macOS (M-series Macs)
 - The default listening address is now set to 0.0.0.0
 - Improved error logging for clearer diagnostics
 - Direct connection kicks for pre-1.13 clients when modern forwarding is enabled but they attempt to bypass the proxy
