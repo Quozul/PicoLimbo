@@ -13,6 +13,12 @@ val picoLimboVersion = Regex("(?m)^version\\s*=\\s*\"([^\"]+)\"")
 version = picoLimboVersion
 
 repositories {
+    // Maven central rate limits GitHub runners
+    maven {
+        name = "google-maven-central-mirror"
+        url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
+    }
+
     mavenCentral()
 
     maven {

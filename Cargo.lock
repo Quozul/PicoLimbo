@@ -1290,7 +1290,7 @@ dependencies = [
 
 [[package]]
 name = "pico_limbo"
-version = "1.16.0-alpha.1+mc26.4-rc-1"
+version = "1.16.0-alpha.2+mc26.4-rc-1"
 dependencies = [
  "aes-gcm",
  "base64",
