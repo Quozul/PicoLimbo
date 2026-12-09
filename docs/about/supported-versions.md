@@ -4,10 +4,12 @@ PicoLimbo aims to support all stable versions since the netty rewrite which happ
 Snapshots and pre-releases are not supported.
 
 > [!NOTE]
-> While more recent versions may not be officially supported yet, if the protocol hasn't changed much, players *may* still be able to connect.
+> While more recent versions may not be officially supported yet, if the protocol hasn't changed much, players *may*
+still be able to connect.
 
 | Game Version   | Protocol version | Supported          |
 |----------------|------------------|--------------------|
+| 26.4           | 778              | :white_check_mark: |
 | 26.3           | 777              | :white_check_mark: |
 | 26.2           | 776              | :white_check_mark: |
 | 26.1-26.1.2    | 775              | :white_check_mark: |

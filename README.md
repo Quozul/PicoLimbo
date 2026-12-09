@@ -4,7 +4,7 @@
 
 **An ultra-lightweight, multi-version Minecraft limbo server written in Rust**
 
-*Supporting all Minecraft versions from 1.7.2 through 26.3*
+*Supporting all Minecraft versions from 1.7.2 through 26.4*
 
 [![GitHub CI](https://img.shields.io/github/actions/workflow/status/Quozul/PicoLimbo/.github%2Fworkflows%2Fci.yml?branch=master)](https://github.com/Quozul/PicoLimbo/actions)
 [![Latest Release](https://img.shields.io/github/v/release/Quozul/PicoLimbo)](https://github.com/Quozul/PicoLimbo/releases)
@@ -22,7 +22,8 @@
 
 ## Community & Support
 
-If you have any questions, suggestions or simply want to stay updated, please join the [Discord server](https://discord.gg/M2a9dxJPRy)!
+If you have any questions, suggestions or simply want to stay updated, please join
+the [Discord server](https://discord.gg/M2a9dxJPRy)!
 
 ## Introduction
 
@@ -31,13 +32,13 @@ in Rust, designed primarily as an AFK or waiting server. Its core focus is on ef
 packets required for client login and maintaining connection (keep-alive) without unnecessary overhead.
 
 While not aiming to replicate every Minecraft server feature, PicoLimbo supports **all Minecraft versions from 1.7.2
-through 26.3**, excluding snapshots.
+through 26.4**, excluding snapshots.
 
 ## Features
 
 ### 🎮 Wide Version Compatibility
 
-Supports all Minecraft versions from **1.7.2 to 26.3** natively, no need for ViaVersion or additional compatibility
+Supports all Minecraft versions from **1.7.2 to 26.4** natively, no need for ViaVersion or additional compatibility
 layers.
 
 ### ⚡ Ultra-Lightweight & Highly Scalable
@@ -57,9 +58,11 @@ Integrates with all major Minecraft proxies:
 - BungeeCord (Legacy Forwarding)
 - BungeeGuard & BungeeGuardPlus authentication
 
-PicoLimbo also supports native Floodgate data forwarded by a proxy using Geyser/Floodgate, including Education Edition connections through EduGeyser/EduFloodgate. Floodgate support is handled directly by PicoLimbo.
+PicoLimbo also supports native Floodgate data forwarded by a proxy using Geyser/Floodgate, including Education Edition
+connections through EduGeyser/EduFloodgate. Floodgate support is handled directly by PicoLimbo.
 
-See the [Floodgate documentation](https://picolimbo.quozul.dev/config/floodgate.html) for configuration details and proxy setup.
+See the [Floodgate documentation](https://picolimbo.quozul.dev/config/floodgate.html) for configuration details and
+proxy setup.
 
 ### ⚙️ Highly Configurable
 
@@ -79,7 +82,8 @@ Load a custom world from a schematic file and customize spawn location (1.13+ on
 
 ### Pterodactyl
 
-Official eggs for Pterodactyl are provided in the [pterodactyl](./pterodactyl) directory. More information about [PicoLimbo's Pterodactyl eggs](https://picolimbo.quozul.dev/about/installation.html#pterodactyl).
+Official eggs for Pterodactyl are provided in the [pterodactyl](./pterodactyl) directory. More information
+about [PicoLimbo's Pterodactyl eggs](https://picolimbo.quozul.dev/about/installation.html#pterodactyl).
 
 ### Docker
 
@@ -89,7 +93,8 @@ docker run --rm -p "25565:25565" ghcr.io/quozul/picolimbo:latest
 
 ### Java Wrapper
 
-For user wishing to run PicoLimbo inside your Velocity, BungeeCord proxy as a plugin or as a standalone jar file, you can download the [Java Wrapper from Modrinth](https://modrinth.com/plugin/picolimbo-java-wrapper).
+For user wishing to run PicoLimbo inside your Velocity, BungeeCord proxy as a plugin or as a standalone jar file, you
+can download the [Java Wrapper from Modrinth](https://modrinth.com/plugin/picolimbo-java-wrapper).
 
 ### Binary / Standalone
 
@@ -118,6 +123,7 @@ website.
 ## Star History
 
 [![Star History Chart](https://api.star-history.com/chart?repos=quozul/picolimbo&type=date&legend=top-left)](https://www.star-history.com/?repos=quozul%2Fpicolimbo&type=date&legend=top-left)
+
 ## Contributing
 
 Contributions are welcome! If you encounter any issues or have suggestions for improvement, please submit an issue or
