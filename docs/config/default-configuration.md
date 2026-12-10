@@ -106,6 +106,17 @@ color = "pink"
 # Allowed values: 0, 6, 10, 12 or 20, representing the number of segments
 division = 0
 
+[scoreboard]
+# Display a sidebar scoreboard to players (1.21+ only)
+enabled = false
+# Text displayed on top of the sidebar
+title = "<bold>PicoLimbo</bold>"
+# Lines displayed in the sidebar, from top to bottom
+# %online% and %max_players% are replaced when a player joins
+lines = [
+    "<gray>Players: <white>%online%/%max_players%</white></gray>",
+]
+
 [title]
 enabled = false
 title = "<bold>Welcome!</bold>"

@@ -4,6 +4,7 @@ use crate::configuration::TaggedForwarding;
 use crate::configuration::boss_bar::BossBarConfig;
 use crate::configuration::config::{Config, ConfigError, load_or_create};
 use crate::configuration::floodgate::FloodgateConfig;
+use crate::configuration::scoreboard::ScoreboardConfig;
 use crate::configuration::tab_list::TabListMode;
 use crate::configuration::title::TitleConfig;
 use crate::configuration::world_config::boundaries::BoundariesConfig;
@@ -110,6 +111,10 @@ fn build_state(cfg: Config) -> Result<ServerState, ServerStateBuilderError> {
 
     if let BossBarConfig::Enabled(boss_bar) = cfg.boss_bar {
         server_state_builder.boss_bar(boss_bar)?;
+    }
+
+    if let ScoreboardConfig::Enabled(scoreboard) = cfg.scoreboard {
+        server_state_builder.scoreboard(&scoreboard.title, &scoreboard.lines)?;
     }
 
     if let TitleConfig::Enabled(title) = cfg.title {

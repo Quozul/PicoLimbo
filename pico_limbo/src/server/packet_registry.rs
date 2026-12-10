@@ -37,9 +37,12 @@ use minecraft_packets::play::server_bound_player_abilities_packet::ServerBoundPl
 use minecraft_packets::play::set_action_bar_text_packet::SetActionBarTextPacket;
 use minecraft_packets::play::set_chunk_cache_center_packet::SetCenterChunkPacket;
 use minecraft_packets::play::set_default_spawn_position_packet::SetDefaultSpawnPositionPacket;
+use minecraft_packets::play::set_display_objective_packet::SetDisplayObjectivePacket;
 use minecraft_packets::play::set_entity_data_packet::SetEntityMetadataPacket;
+use minecraft_packets::play::set_objective_packet::SetObjectivePacket;
 use minecraft_packets::play::set_player_position_and_rotation_packet::SetPlayerPositionAndRotationPacket;
 use minecraft_packets::play::set_player_position_packet::SetPlayerPositionPacket;
+use minecraft_packets::play::set_score_packet::SetScorePacket;
 use minecraft_packets::play::set_subtitle_text_packet::SetSubtitleTextPacket;
 use minecraft_packets::play::set_title_text_packet::SetTitleTextPacket;
 use minecraft_packets::play::set_titles_animation::SetTitlesAnimationPacket;
@@ -356,6 +359,23 @@ pub enum PacketRegistry {
 
     #[protocol_id(state = "play", bound = "clientbound", name = "minecraft:transfer")]
     Transfer(TransferPacket),
+
+    #[protocol_id(
+        state = "play",
+        bound = "clientbound",
+        name = "minecraft:set_objective"
+    )]
+    SetObjective(SetObjectivePacket),
+
+    #[protocol_id(
+        state = "play",
+        bound = "clientbound",
+        name = "minecraft:set_display_objective"
+    )]
+    SetDisplayObjective(SetDisplayObjectivePacket),
+
+    #[protocol_id(state = "play", bound = "clientbound", name = "minecraft:set_score")]
+    SetScore(SetScorePacket),
 
     #[protocol_id(
         state = "play",
