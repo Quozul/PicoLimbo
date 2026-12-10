@@ -7,7 +7,9 @@ use crate::server::game_mode::GameMode;
 use crate::server::packet_handler::{PacketHandler, PacketHandlerError};
 use crate::server::packet_registry::PacketRegistry;
 use crate::server_brand::SERVER_BRAND;
-use crate::server_state::{ServerCommand, ServerState, TabList, Title, TitleType};
+use crate::server_state::{
+    ServerCommand, ServerState, TabList, Title, TitleType, resolve_placeholders,
+};
 use minecraft_packets::configuration::acknowledge_finish_configuration_packet::AcknowledgeConfigurationPacket;
 use minecraft_packets::login::Property;
 use minecraft_packets::play::boss_bar_packet::BossBarPacket;
@@ -24,7 +26,10 @@ use minecraft_packets::play::player_info_update_packet::PlayerInfoUpdatePacket;
 use minecraft_packets::play::set_action_bar_text_packet::SetActionBarTextPacket;
 use minecraft_packets::play::set_chunk_cache_center_packet::SetCenterChunkPacket;
 use minecraft_packets::play::set_default_spawn_position_packet::SetDefaultSpawnPositionPacket;
+use minecraft_packets::play::set_display_objective_packet::SetDisplayObjectivePacket;
 use minecraft_packets::play::set_entity_data_packet::SetEntityMetadataPacket;
+use minecraft_packets::play::set_objective_packet::SetObjectivePacket;
+use minecraft_packets::play::set_score_packet::SetScorePacket;
 use minecraft_packets::play::set_subtitle_text_packet::SetSubtitleTextPacket;
 use minecraft_packets::play::set_title_text_packet::SetTitleTextPacket;
 use minecraft_packets::play::set_titles_animation::SetTitlesAnimationPacket;
@@ -37,7 +42,7 @@ use minecraft_protocol::prelude::{Dimension as ProtocolDimension, ProtocolVersio
 use pico_registries::Identifier;
 use pico_registries::registry_provider::{Dimension as RegistryDimension, DimensionInfo};
 use pico_structures::prelude::SchematicError;
-use pico_text_component::prelude::Component;
+use pico_text_component::prelude::{Component, parse_mini_message};
 use std::num::TryFromIntError;
 
 impl PacketHandler for AcknowledgeConfigurationPacket {
@@ -218,6 +223,10 @@ pub fn send_play_packets(
         send_boss_bar_packets(batch, server_state);
     }
 
+    if protocol_version.is_after_inclusive(ProtocolVersion::V1_21) {
+        send_scoreboard_packets(batch, server_state);
+    }
+
     if protocol_version.is_after_inclusive(ProtocolVersion::V1_13) {
         send_world(batch, protocol_version, server_state)?;
     }
@@ -240,6 +249,43 @@ fn send_boss_bar_packets(batch: &mut Batch, server_state: &ServerState) {
             boss_bar.division,
         );
         batch.queue(|| PacketRegistry::BossBar(packet));
+    }
+}
+
+const SCOREBOARD_OBJECTIVE_NAME: &str = "picolimbo";
+
+fn send_scoreboard_packets(batch: &mut Batch, server_state: &ServerState) {
+    let Some(scoreboard) = server_state.scoreboard() else {
+        return;
+    };
+
+    let packet = SetObjectivePacket::create(SCOREBOARD_OBJECTIVE_NAME, &scoreboard.title);
+    batch.queue(|| PacketRegistry::SetObjective(packet));
+    let packet = SetDisplayObjectivePacket::sidebar(SCOREBOARD_OBJECTIVE_NAME);
+    batch.queue(|| PacketRegistry::SetDisplayObjective(packet));
+
+    let online_players = server_state.online_players();
+    let max_players = server_state.max_players();
+    let line_count = scoreboard.lines.len();
+    for (index, line) in scoreboard.lines.iter().enumerate() {
+        let content = resolve_placeholders(line, online_players, max_players);
+        let Ok(component) = parse_mini_message(&content) else {
+            continue;
+        };
+        // Score holders are unique identifiers: two identical lines would be merged
+        // into a single score, invisible reset codes tell duplicates apart.
+        let mut entity_name = component.to_legacy_text();
+        for _ in 0..index {
+            entity_name.push_str("\u{a7}r");
+        }
+        let value = i32::try_from(line_count - index).unwrap_or(i32::MAX);
+        batch.queue(move || {
+            PacketRegistry::SetScore(SetScorePacket::set(
+                &entity_name,
+                SCOREBOARD_OBJECTIVE_NAME,
+                value,
+            ))
+        });
     }
 }
 

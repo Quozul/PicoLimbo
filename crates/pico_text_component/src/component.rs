@@ -57,6 +57,11 @@ impl Component {
         .unwrap_or_default()
     }
 
+    /// Returns the legacy formatted text, without the JSON wrapper added by [`Self::to_legacy`].
+    pub fn to_legacy_text(&self) -> String {
+        self.to_legacy_impl(true)
+    }
+
     fn to_legacy_impl(&self, is_root: bool) -> String {
         let mut s = String::new();
 

@@ -17,6 +17,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::Duration;
+
 use thiserror::Error;
 use tracing::debug;
 
@@ -55,6 +56,11 @@ pub struct Boundaries {
 pub struct TabList {
     pub header: Component,
     pub footer: Component,
+}
+
+pub struct Scoreboard {
+    pub title: Component,
+    pub lines: Vec<String>,
 }
 
 pub struct BossBar {
@@ -119,6 +125,7 @@ pub struct ServerState {
     tab_list: Option<TabList>,
     fetch_player_skins: bool,
     boss_bar: Option<BossBar>,
+    scoreboard: Option<Scoreboard>,
     fav_icon: Option<String>,
     compression_settings: Option<CompressionSettings>,
     title: Option<Title>,
@@ -179,6 +186,10 @@ impl ServerState {
 
     pub const fn welcome_message(&self) -> Option<&Component> {
         self.welcome_message.as_ref()
+    }
+
+    pub const fn scoreboard(&self) -> Option<&Scoreboard> {
+        self.scoreboard.as_ref()
     }
 
     /// Returns the current number of connected clients.
@@ -324,6 +335,7 @@ pub struct ServerStateBuilder {
     tab_list: Option<TabList>,
     fetch_player_skins: bool,
     boss_bar: Option<BossBar>,
+    scoreboard: Option<Scoreboard>,
     fav_icon: Option<String>,
     compression_settings: Option<CompressionSettings>,
     title: Option<Title>,
@@ -591,6 +603,23 @@ impl ServerStateBuilder {
         Ok(self)
     }
 
+    pub fn scoreboard(
+        &mut self,
+        title: &str,
+        lines: &[String],
+    ) -> Result<&mut Self, ServerStateBuilderError> {
+        let title = parse_mini_message(title)?;
+        // Fail at startup instead of silently skipping the sidebar at login time
+        for line in lines {
+            parse_mini_message(&resolve_placeholders(line, 0, 0))?;
+        }
+        self.scoreboard = Some(Scoreboard {
+            title,
+            lines: lines.to_vec(),
+        });
+        Ok(self)
+    }
+
     pub fn title(
         &mut self,
         title: &str,
@@ -661,6 +690,7 @@ impl ServerStateBuilder {
             tab_list: self.tab_list,
             fetch_player_skins: self.fetch_player_skins,
             boss_bar: self.boss_bar,
+            scoreboard: self.scoreboard,
             fav_icon: self.fav_icon,
             compression_settings: self.compression_settings,
             title: self.title,
@@ -674,6 +704,12 @@ impl ServerStateBuilder {
             keep_alive_interval_secs: self.keep_alive_interval_secs.unwrap_or(15),
         })
     }
+}
+
+/// Replaces the dynamic placeholders of a scoreboard line.
+pub fn resolve_placeholders(line: &str, online_players: u32, max_players: u32) -> String {
+    line.replace("%online%", &online_players.to_string())
+        .replace("%max_players%", &max_players.to_string())
 }
 
 fn optional_mini_message(content: &str) -> Result<Option<Component>, MiniMessageError> {

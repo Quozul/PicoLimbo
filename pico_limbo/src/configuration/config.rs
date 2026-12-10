@@ -7,6 +7,7 @@ use crate::configuration::floodgate::FloodgateConfig;
 use crate::configuration::fly_config::FlyConfig;
 use crate::configuration::forwarding::ForwardingConfig;
 use crate::configuration::game_mode_config::GameModeConfig;
+use crate::configuration::scoreboard::ScoreboardConfig;
 use crate::configuration::server_list::ServerListConfig;
 use crate::configuration::tab_list::TabListConfig;
 use crate::configuration::title::TitleConfig;
@@ -79,6 +80,8 @@ pub struct Config {
 
     pub boss_bar: BossBarConfig,
 
+    pub scoreboard: ScoreboardConfig,
+
     pub title: TitleConfig,
 
     pub commands: CommandsConfig,
@@ -101,6 +104,7 @@ impl Default for Config {
             fetch_player_skins: false,
             reduced_debug_info: false,
             boss_bar: BossBarConfig::default(),
+            scoreboard: ScoreboardConfig::default(),
             compression: CompressionConfig::default(),
             title: TitleConfig::default(),
             fly: FlyConfig::default(),
