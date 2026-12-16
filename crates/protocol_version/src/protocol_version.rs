@@ -4,6 +4,8 @@ use std::cmp::PartialEq;
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Pvn)]
 #[repr(i32)]
 pub enum ProtocolVersion {
+    #[pvn(known_packs = ["26.4.1-rc-4"], humanized = "26.4.1-rc-4")]
+    V26_4_1 = 1073742181,
     #[default]
     #[pvn(known_packs = ["26.4"], humanized = "26.4")]
     V26_4 = 778,

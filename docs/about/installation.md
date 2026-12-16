@@ -11,7 +11,7 @@ You can find the egg files in the GitHub repository:
 The eggs support additional installation configuration through the following environment variable:
 
 - **VERSION**  
-  Specifies the Git tag of the release to install (e.g., `v1.16.0-alpha.1+mc26.4-rc-2`).
+  Specifies the Git tag of the release to install (e.g., `v1.16.1-alpha.1+mc26.4.1-rc-4`).
     - Default: `latest`
     - When set to `latest` (or left unset), the installer selects the newest stable release.
 
