@@ -1,6 +1,6 @@
 [package]
 name = "pico_limbo"
-version = "1.16.1-alpha.1+mc26.4.1-rc-4"
+version = "1.16.1+mc26.4.1"
 edition = "2024"
 
 [lib]
