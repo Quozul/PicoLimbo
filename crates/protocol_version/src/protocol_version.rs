@@ -4,9 +4,9 @@ use std::cmp::PartialEq;
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Pvn)]
 #[repr(i32)]
 pub enum ProtocolVersion {
-    #[pvn(known_packs = ["26.4.1-rc-4"], humanized = "26.4.1-rc-4")]
-    V26_4_1 = 1073742181,
     #[default]
+    #[pvn(known_packs = ["26.4.1"], humanized = "26.4.1")]
+    V26_4_1 = 779,
     #[pvn(known_packs = ["26.4"], humanized = "26.4")]
     V26_4 = 778,
     #[pvn(known_packs = ["26.3"], humanized = "26.3")]
@@ -193,6 +193,21 @@ mod tests {
         // A brand-new stable release (the number right after the latest stable),
         // served with the latest implementation until support is added.
         assert_eq!(ProtocolVersion::from(999), ProtocolVersion::latest());
+    }
+
+    #[test]
+    fn test_v26_4_1_stable_is_supported() {
+        // The stable 26.4.1 release uses protocol 779, unlike the
+        // 26.4.1-rc-4 development version which used the dev protocol
+        // number 1073742181 (30th bit set).
+        assert_eq!(
+            ProtocolVersion::try_from(779).unwrap(),
+            ProtocolVersion::V26_4_1
+        );
+        assert_eq!(ProtocolVersion::from(779), ProtocolVersion::V26_4_1);
+        assert_eq!(ProtocolVersion::latest(), ProtocolVersion::V26_4_1);
+        assert_eq!(ProtocolVersion::V26_4_1.humanize(), "26.4.1");
+        assert_eq!(ProtocolVersion::V26_4_1.known_packs(), &["26.4.1"]);
     }
 
     #[test]
