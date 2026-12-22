@@ -140,6 +140,7 @@ pub fn send_play_packets(
     let view_distance = server_state.view_distance();
     let dimension = server_state.spawn_dimension();
     let reduced_debug_info = server_state.reduced_debug_info();
+    let enforce_secure_chat = server_state.enforce_secure_chat();
 
     let game_mode = {
         let expected_game_mode = server_state.game_mode();
@@ -159,7 +160,8 @@ pub fn send_play_packets(
             server_state.is_hardcore(),
         )
         .set_view_distance(view_distance)
-        .set_reduced_debug_info(reduced_debug_info);
+        .set_reduced_debug_info(reduced_debug_info)
+        .set_enforce_secure_chat(enforce_secure_chat);
     batch.queue(|| PacketRegistry::Login(Box::new(packet)));
 
     let is_flying = game_mode == GameMode::Spectator;

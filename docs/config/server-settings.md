@@ -131,3 +131,14 @@ Whether players who have been transferred from another server via a [transfer pa
 accept_transfers = false
 ```
 :::
+
+## Enforce Secure Chat <Badge type="warning" text="1.20.5+" />
+
+Whether the client is told that the server enforces secure chat.
+If set to false, players will see the "Chat messages can't be verified" popup when joining.
+
+:::code-group
+```toml [server.toml]
+enforce_secure_chat = true
+```
+:::

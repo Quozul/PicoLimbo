@@ -77,6 +77,9 @@ pub struct Config {
 
     pub accept_transfers: bool,
 
+    /// If set to false, clients will show the unsecure chat popup when joining
+    pub enforce_secure_chat: bool,
+
     pub boss_bar: BossBarConfig,
 
     pub title: TitleConfig,
@@ -105,6 +108,7 @@ impl Default for Config {
             title: TitleConfig::default(),
             fly: FlyConfig::default(),
             accept_transfers: false,
+            enforce_secure_chat: true,
             commands: CommandsConfig::default(),
         }
     }

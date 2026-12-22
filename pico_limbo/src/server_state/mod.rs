@@ -127,6 +127,7 @@ pub struct ServerState {
     is_player_listed: bool,
     reply_to_status: bool,
     accept_transfers: bool,
+    enforce_secure_chat: bool,
     allow_unsupported_versions: bool,
     fly: Fly,
     server_commands: ServerCommands,
@@ -289,6 +290,10 @@ impl ServerState {
         self.accept_transfers
     }
 
+    pub const fn enforce_secure_chat(&self) -> bool {
+        self.enforce_secure_chat
+    }
+
     pub const fn server_commands(&self) -> &ServerCommands {
         &self.server_commands
     }
@@ -334,6 +339,7 @@ pub struct ServerStateBuilder {
     allow_unsupported_versions: bool,
     fly: Fly,
     accept_transfers: bool,
+    enforce_secure_chat: bool,
     server_commands: ServerCommands,
     keep_alive_interval_secs: Option<u64>,
 }
@@ -477,6 +483,11 @@ impl ServerStateBuilder {
 
     pub const fn set_accept_transfers(&mut self, accept_transfers: bool) -> &mut Self {
         self.accept_transfers = accept_transfers;
+        self
+    }
+
+    pub const fn set_enforce_secure_chat(&mut self, enforce_secure_chat: bool) -> &mut Self {
+        self.enforce_secure_chat = enforce_secure_chat;
         self
     }
 
@@ -670,6 +681,7 @@ impl ServerStateBuilder {
             allow_unsupported_versions: self.allow_unsupported_versions,
             fly: self.fly,
             accept_transfers: self.accept_transfers,
+            enforce_secure_chat: self.enforce_secure_chat,
             server_commands: self.server_commands,
             keep_alive_interval_secs: self.keep_alive_interval_secs.unwrap_or(15),
         })
