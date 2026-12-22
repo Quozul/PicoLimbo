@@ -151,6 +151,7 @@ fn build_state(cfg: Config) -> Result<ServerState, ServerStateBuilderError> {
         .set_allow_unsupported_versions(cfg.connection.allow_unsupported_versions)
         .set_fly(&cfg.fly)
         .set_accept_transfers(cfg.accept_transfers)
+        .set_enforce_secure_chat(cfg.enforce_secure_chat)
         .server_commands(cfg.commands);
 
     server_state_builder.build()

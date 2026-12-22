@@ -19,6 +19,8 @@ hardcore = false
 fetch_player_skins = false
 reduced_debug_info = false
 accept_transfers = false
+# If set to false, clients will show the unsecure chat popup when joining
+enforce_secure_chat = true
 
 [connection]
 # Interval, in seconds, between two keep-alive packets sent to a client

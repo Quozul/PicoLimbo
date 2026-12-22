@@ -179,6 +179,14 @@ impl LoginPacket {
         }
         self
     }
+
+    /// This is only sent to clients starting 1.20.5
+    pub fn set_enforce_secure_chat(mut self, enforce_secure_chat: bool) -> Self {
+        if let LoginPacketData::PostV1_20_2(value) = &mut self.data {
+            value.v1_20_5_enforces_secure_chat = enforce_secure_chat;
+        }
+        self
+    }
 }
 
 #[cfg(test)]
